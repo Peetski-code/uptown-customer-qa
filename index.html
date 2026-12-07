@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uptown Swing — Customer site test checklist</title>
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --surface: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #5c5c5c;
+      --line: #e4dfd6;
+      --accent: #1100ae;
+      --accent-soft: #ebe8ff;
+      --ok: #1f6b3a;
+      --ok-bg: #e8f5ec;
+      --warn: #8a5a00;
+      --warn-bg: #fff4d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+    header {
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .lede {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin: 0 0 14px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(247, 245, 241, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 10px 0 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .stats {
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-right: auto;
+    }
+    .stats strong { color: var(--ink); }
+    button {
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button:hover { filter: brightness(0.97); }
+    .hint {
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+    }
+    .warn {
+      border-left-color: var(--warn);
+      background: var(--warn-bg);
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 16px 8px;
+      margin-bottom: 14px;
+    }
+    section h2 {
+      margin: 0 0 4px;
+      font-size: 1.22rem;
+    }
+    section .sec-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 12px;
+    }
+    .item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px 10px;
+      padding: 12px 4px;
+      border-top: 1px solid var(--line);
+    }
+    .item:first-of-type { border-top: none; }
+    .item.done .title { text-decoration: line-through; color: var(--muted); }
+    .item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+    .title {
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin: 0;
+    }
+    .how, .ok {
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+    .ok { color: var(--ok); }
+    .ok::before { content: "Looks good when: "; font-weight: 600; }
+    label.tester {
+      display: block;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      font: inherit;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Customer site test checklist</h1>
+      <p class="lede">
+        Walk the live Uptown Swing site as a real customer. Check each item when it works.
+        When you’re done, tap <strong>Copy link with progress</strong> and send that link back.
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats" id="stats">0 of 0 done</div>
+      <button type="button" class="primary" id="copyLink">Copy link with progress</button>
+      <button type="button" id="clearAll">Clear checks</button>
+    </div>
+
+    <div class="panel">
+      <label class="tester" for="testerName">Your name (optional)</label>
+      <input id="testerName" type="text" placeholder="e.g. Alex" autocomplete="name" />
+      <div style="height:10px"></div>
+      <label class="tester" for="notes">Notes for the team (bugs, screenshots descriptions, weird moments)</label>
+      <textarea id="notes" placeholder="Anything that felt broken, confusing, or slow…"></textarea>
+      <p class="hint" style="margin:10px 0 0">Progress is saved in this browser and inside the share link. Opening a shared link restores their checks and notes.</p>
+    </div>
+
+    <div class="callout">
+      <strong>Site:</strong> use the live public site (usually <a href="https://uptownswing.net" target="_blank" rel="noopener">uptownswing.net</a>).
+      Prefer a fresh test account or an account you’re OK charging. Keep receipts — some purchases are real.
+    </div>
+    <div class="callout">
+      <strong>Gift cards:</strong> customers buy online at
+      <a href="https://uptownswinglessons.wixstudio.com/wix-code/gift-card" target="_blank" rel="noopener">/gift-card</a>
+      (Wix Gift Cards page). After purchase, confirm the email code and Profile → Gift cards.
+    </div>
+
+    <div id="sections"></div>
+
+    <footer>
+      Built for partner QA of customer-facing flows only (not staff/admin screens).
+      Checklist version 2026-03-07.
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const SECTIONS = [
+      {
+        id: "prep",
+        title: "0. Before you start",
+        note: "Quick setup so later steps aren’t blocked.",
+        items: [
+          {
+            id: "prep-device",
+            title: "Open the site on phone and on desktop (or ask a second person to cover one)",
+            how: "Many booking/checkout bugs only show on mobile.",
+            ok: "Home page loads cleanly on both; menus work."
+          },
+          {
+            id: "prep-account",
+            title: "Decide: new signup vs existing login",
+            how: "New email is best for signup testing. Have a password ready.",
+            ok: "You know which account you’ll use for the rest of the run."
+          },
+          {
+            id: "prep-payment",
+            title: "Have a card ready (and know if refunds are OK)",
+            how: "Course, bundle, and membership tests may charge a real card.",
+            ok: "You’re comfortable completing at least one paid path."
+          }
+        ]
+      },
+      {
+        id: "account",
+        title: "1. Account — sign up, login, password",
+        note: "Usually opens as a popup when you try to enroll. You can also use site Login / Sign up if shown in the header.",
+        items: [
+          {
+            id: "acct-signup",
+            title: "Create a new account",
+            how: "First name, last name, email, password. Optionally add phone. Try turning on email marketing and/or class SMS if you’re OK with that.",
+            ok: "Account creates, popup closes, and you’re treated as logged in."
+          },
+          {
+            id: "acct-login",
+            title: "Log out (if possible) and log back in",
+            how: "Use the same email/password.",
+            ok: "Login succeeds without a cryptic error."
+          },
+          {
+            id: "acct-forgot",
+            title: "Forgot password flow",
+            how: "From the login popup, use Forgot password — or Profile → Settings → change/reset password.",
+            ok: "You get a reset email and can set a new password."
+          },
+          {
+            id: "acct-dup-email",
+            title: "Try signing up again with the same email (optional)",
+            how: "Should gently tell you to log in instead of creating a second account.",
+            ok: "Friendly message; no duplicate account chaos."
+          }
+        ]
+      },
+      {
+        id: "browse",
+        title: "2. Find a course",
+        note: "Customer discovery paths into a specific course page.",
+        items: [
+          {
+            id: "browse-signup",
+            title: "Sign-up page month catalog",
+            how: "Go to Sign Up. Switch months, try day filters (Mon/Thu) and level filters.",
+            ok: "Course cards update; each card shows a sensible price like pay-by-card or 1 credit."
+          },
+          {
+            id: "browse-details",
+            title: "Open a course details page",
+            how: "Click a course / See details.",
+            ok: "You see dates, location, price, and an Enroll button."
+          },
+          {
+            id: "browse-curriculum",
+            title: "Curriculum page book links",
+            how: "From Curriculum, use a book/sign-up style button for a level.",
+            ok: "Lands on Sign Up or a course page, not a dead link."
+          },
+          {
+            id: "browse-beginner",
+            title: "Beginner Lessons page",
+            how: "Open Beginner Lessons; try 6-Count / 8-Count / Charleston cards.",
+            ok: "Upcoming courses offer a book path; coming-soon ones don’t look broken."
+          },
+          {
+            id: "browse-times",
+            title: "Times & Locations shortcuts",
+            how: "Use Mondays / Thursdays buttons.",
+            ok: "They open Sign Up already filtered to that day."
+          }
+        ]
+      },
+      {
+        id: "book-card",
+        title: "3. Book a course with a card",
+        note: "Core paid enrollment path.",
+        items: [
+          {
+            id: "book-enroll",
+            title: "Tap Enroll now on a course page",
+            how: "Should open a payment choice: pay with money/card vs credits.",
+            ok: "Choice popup appears; credit balance (if any) is shown."
+          },
+          {
+            id: "book-choose-money",
+            title: "Choose pay with card / money",
+            how: "If you’re not logged in, complete signup/login when prompted, then continue.",
+            ok: "You reach the booking/checkout form for that course."
+          },
+          {
+            id: "book-checkout",
+            title: "Complete checkout with a card",
+            how: "Fill required booking fields and pay.",
+            ok: "Payment succeeds; you land on a thank-you page (no stuck spinner)."
+          },
+          {
+            id: "book-profile",
+            title: "Confirm the booking on your profile",
+            how: "Go to Profile → Bookings (or /profile?tab=bookings).",
+            ok: "The new course shows under Upcoming with correct name/dates."
+          },
+          {
+            id: "book-email",
+            title: "Check email for booking confirmation / receipt",
+            how: "Inbox + spam for the account email.",
+            ok: "A confirmation/receipt arrives within a few minutes."
+          }
+        ]
+      },
+      {
+        id: "buy-credits",
+        title: "4. Buy credits or Monthly Membership",
+        note: "Credits power the cheaper enrollment path. Membership is $55/month for 1 credit.",
+        items: [
+          {
+            id: "buy-bundles-page",
+            title: "Open Credit Bundles page",
+            how: "Find Credit Bundles in the site nav / Plans area.",
+            ok: "6-credit and 12-credit options show with prices."
+          },
+          {
+            id: "buy-bundle",
+            title: "Buy a credit bundle (6 or 12)",
+            how: "Complete Wix Store checkout.",
+            ok: "Thank-you page loads; credits appear under Profile → Credits."
+          },
+          {
+            id: "buy-membership-page",
+            title: "Open Monthly Membership page",
+            how: "Read the offer; Join/Subscribe.",
+            ok: "Pricing Plans checkout starts (or page correctly says you’re already a member)."
+          },
+          {
+            id: "buy-membership",
+            title: "Join Monthly Membership (if testing subscriptions)",
+            how: "Finish checkout on the live plan only if intentional — this renews monthly.",
+            ok: "Profile → Credits shows membership active / a credit issued."
+          },
+          {
+            id: "buy-midflow",
+            title: "Buy credits mid-enrollment (important path)",
+            how: "Start enrolling in a course → choose credits while balance is too low → buy a pack from the popup → finish returning to the credit booking form.",
+            ok: "After purchase, enrollment continues automatically (or a clear Continue button works)."
+          },
+          {
+            id: "buy-receipt-email",
+            title: "Credit / membership purchase email",
+            how: "Check inbox after bundle or membership purchase.",
+            ok: "Receipt email arrives and amounts look right."
+          }
+        ]
+      },
+      {
+        id: "book-credits",
+        title: "5. Book a course with credits",
+        note: "Requires credits on the account from section 4 (or an existing balance).",
+        items: [
+          {
+            id: "cred-choose",
+            title: "Enroll → choose Pay with credits",
+            how: "From a course page with enough credits.",
+            ok: "You reach the credit booking form (not card checkout)."
+          },
+          {
+            id: "cred-submit",
+            title: "Submit the credit booking form",
+            how: "Confirm prefilled contact fields; submit.",
+            ok: "Success → credit thank-you page with course details and remaining credits."
+          },
+          {
+            id: "cred-balance",
+            title: "Credits balance dropped by the course cost",
+            how: "Profile → Credits.",
+            ok: "Remaining credits match what the thank-you page said (usually −1, or −2 for Level 1 8-Count)."
+          },
+          {
+            id: "cred-calendar",
+            title: "Add to calendar (if shown)",
+            how: "Use the ICS / calendar control on the credit thank-you page.",
+            ok: "File downloads or calendar opens with session times."
+          }
+        ]
+      },
+      {
+        id: "profile",
+        title: "6. Profile hub",
+        note: "Logged-in home base: /profile and its tabs.",
+        items: [
+          {
+            id: "prof-progress",
+            title: "Progress tab",
+            how: "Open Profile → Progress.",
+            ok: "Levels/completions look sane for this account (not blank error)."
+          },
+          {
+            id: "prof-bookings",
+            title: "Bookings tab — upcoming and past",
+            how: "Switch Upcoming / Past.",
+            ok: "Your recent bookings show; past list isn’t an error state."
+          },
+          {
+            id: "prof-payments",
+            title: "Payments tab",
+            how: "Open Payments / history.",
+            ok: "Recent card, bundle, membership, or desk purchases appear with readable names."
+          },
+          {
+            id: "prof-credits",
+            title: "Credits tab",
+            how: "Open Credits.",
+            ok: "Bundles/membership lines show purchase date, remaining, expiration."
+          },
+          {
+            id: "prof-giftcards",
+            title: "Gift cards tab",
+            how: "Open Gift cards after a purchase (or if the account already has one). Empty state is OK if none yet.",
+            ok: "Page loads; owned cards show balance / last digits — no crash."
+          },
+          {
+            id: "prof-settings",
+            title: "Settings — edit name / phone",
+            how: "Update phone with a real mobile format you’re allowed to use.",
+            ok: "Saves successfully and still looks correct after refresh."
+          },
+          {
+            id: "prof-marketing",
+            title: "Settings — email marketing toggle",
+            how: "Flip on or off once, refresh, confirm it stuck.",
+            ok: "Toggle state persists."
+          },
+          {
+            id: "prof-sms",
+            title: "Settings — class SMS toggle",
+            how: "Requires a phone on file. Turn on only if you want class texts.",
+            ok: "Toggle saves; turning on without a phone explains what’s needed."
+          },
+          {
+            id: "prof-wallet",
+            title: "Wallet / saved cards link",
+            how: "From Settings, open Wallet if shown.",
+            ok: "Opens Wix members wallet area; Back to Profile Settings returns."
+          },
+          {
+            id: "prof-photo",
+            title: "Profile photo upload/remove (optional)",
+            how: "Add a small image, then remove if you want.",
+            ok: "Photo updates without error."
+          }
+        ]
+      },
+      {
+        id: "checkin",
+        title: "7. Class check-in QR",
+        note: "Only works close to class time: about 2 hours before start through 30 minutes after.",
+        items: [
+          {
+            id: "checkin-button",
+            title: "Find Check-in on an upcoming booking",
+            how: "Profile → Bookings (or Bookings page). Outside the window the control may be disabled — that’s expected.",
+            ok: "Inside the window, Check-in opens a QR popup/page. Outside the window, it’s clearly unavailable (not a broken click)."
+          },
+          {
+            id: "checkin-qr",
+            title: "QR code displays for the right session",
+            how: "If multiple sessions, use the session picker if shown.",
+            ok: "A scannable QR is visible for the selected class."
+          }
+        ]
+      },
+      {
+        id: "referrals",
+        title: "8. Referrals",
+        note: "Needs two people/accounts for a full test. Solo: still verify your code and copy link.",
+        items: [
+          {
+            id: "ref-code",
+            title: "Open Profile → Referrals and copy your code/link",
+            how: "Copy code and/or share link.",
+            ok: "Code/link copies; nothing looks empty/broken."
+          },
+          {
+            id: "ref-landing",
+            title: "Friend opens a link with ?ref=YOURCODE (optional full test)",
+            how: "Friend signs up / logs in, then books a paid course (not the free referral spot).",
+            ok: "Referral applies; referrer eventually sees the friend / earns a free-repeat spot per product rules."
+          },
+          {
+            id: "ref-free",
+            title: "Book a free referral repeat spot (if you have one)",
+            how: "From Referrals, book an available free spot.",
+            ok: "Goes through credit-booking style flow with referral=free; booking appears; spot is consumed."
+          }
+        ]
+      },
+      {
+        id: "gift",
+        title: "9. Gift cards",
+        note: "Customer purchase page: /gift-card (full URL on the current site host). Desk can also sell gift cards; this section is the online customer path.",
+        items: [
+          {
+            id: "gift-page",
+            title: "Open the Gift Card page",
+            how: "Go to https://uptownswinglessons.wixstudio.com/wix-code/gift-card (or /gift-card on the live domain). Also check that nav/footer links reach it if they exist.",
+            ok: "Gift card purchase UI loads (amounts / send-to options), not a blank or 404 page."
+          },
+          {
+            id: "gift-buy",
+            title: "Buy a gift card online",
+            how: "Pick an amount, fill recipient/sender fields if shown, complete checkout with a card.",
+            ok: "Payment succeeds; thank-you / confirmation appears with no stuck spinner."
+          },
+          {
+            id: "gift-email",
+            title: "Gift card email / code arrives",
+            how: "Check the recipient email (and spam). Buyer may also get a receipt.",
+            ok: "Email includes a usable gift card code or clear delivery confirmation."
+          },
+          {
+            id: "gift-profile",
+            title: "Gift card shows on Profile → Gift cards (when tied to this account)",
+            how: "If you bought for yourself / the logged-in email, open Profile → Gift cards.",
+            ok: "Card appears with balance or last digits; page doesn’t error when empty either."
+          }
+        ]
+      },
+      {
+        id: "content",
+        title: "10. Info pages & contact",
+        note: "Lighter checks — still worth a pass so public pages aren’t blank.",
+        items: [
+          {
+            id: "content-teachers",
+            title: "Our Teachers",
+            how: "Switch teacher tabs/videos if present.",
+            ok: "Content switches; media loads."
+          },
+          {
+            id: "content-tips",
+            title: "Tips & Etiquette",
+            how: "Open tabs if the page has them.",
+            ok: "Copy is readable; tabs work."
+          },
+          {
+            id: "content-music",
+            title: "Music Playlists",
+            how: "Pick a playlist / confirm embed.",
+            ok: "Player area loads."
+          },
+          {
+            id: "content-fieldtrip",
+            title: "Field Trip page",
+            how: "Open Field Trip.",
+            ok: "Next trip date shows, or a clean empty state if none scheduled."
+          },
+          {
+            id: "content-contact",
+            title: "Contact Us form",
+            how: "Submit a short test message.",
+            ok: "Success confirmation; studio receives it (or you get auto-reply if configured)."
+          },
+          {
+            id: "content-mailing",
+            title: "Footer mailing list signup",
+            how: "Subscribe with a test email from any page footer.",
+            ok: "Status confirms subscription; no endless spinner."
+          },
+          {
+            id: "content-home",
+            title: "Home / About / Plans & Pricing smoke",
+            how: "Click through and follow main CTAs.",
+            ok: "No blank sections that should have content; CTAs go somewhere useful."
+          }
+        ]
+      },
+      {
+        id: "wrap",
+        title: "11. Final pass",
+        items: [
+          {
+            id: "wrap-mobile",
+            title: "Re-check the hardest flow on mobile",
+            how: "Usually: enroll → pay or credits → thank you → profile.",
+            ok: "Same success as desktop; no clipped buttons or unusable popups."
+          },
+          {
+            id: "wrap-notes",
+            title: "Write notes above for anything flaky",
+            how: "Include page name, what you clicked, and what you expected.",
+            ok: "Team can reproduce from your notes."
+          },
+          {
+            id: "wrap-share",
+            title: "Copy link with progress and send it back",
+            how: "Use the blue button at the top.",
+            ok: "Owner opens the link and sees your checks + notes."
+          }
+        ]
+      }
+    ];
+
+    const root = document.getElementById("sections");
+    const statsEl = document.getElementById("stats");
+    const notesEl = document.getElementById("notes");
+    const testerEl = document.getElementById("testerName");
+    const toastEl = document.getElementById("toast");
+
+    function allItems() {
+      return SECTIONS.flatMap((s) => s.items);
+    }
+
+    function render() {
+      root.innerHTML = "";
+      for (const section of SECTIONS) {
+        const sec = document.createElement("section");
+        sec.id = section.id;
+        const h2 = document.createElement("h2");
+        h2.textContent = section.title;
+        sec.appendChild(h2);
+        if (section.note) {
+          const n = document.createElement("p");
+          n.className = "sec-note";
+          n.textContent = section.note;
+          sec.appendChild(n);
+        }
+        for (const item of section.items) {
+          const row = document.createElement("div");
+          row.className = "item";
+          row.dataset.id = item.id;
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.id = item.id;
+          cb.addEventListener("change", () => {
+            row.classList.toggle("done", cb.checked);
+            persist();
+            updateStats();
+          });
+
+          const body = document.createElement("div");
+          const title = document.createElement("p");
+          title.className = "title";
+          title.textContent = item.title;
+          body.appendChild(title);
+          if (item.how) {
+            const how = document.createElement("p");
+            how.className = "how";
+            how.textContent = item.how;
+            body.appendChild(how);
+          }
+          if (item.ok) {
+            const ok = document.createElement("p");
+            ok.className = "ok";
+            ok.textContent = item.ok;
+            body.appendChild(ok);
+          }
+
+          row.appendChild(cb);
+          row.appendChild(body);
+          sec.appendChild(row);
+        }
+        root.appendChild(sec);
+      }
+    }
+
+    function checkedIds() {
+      return allItems()
+        .map((i) => i.id)
+        .filter((id) => {
+          const el = document.getElementById(id);
+          return el && el.checked;
+        });
+    }
+
+    function applyChecked(ids) {
+      const set = new Set(ids || []);
+      for (const item of allItems()) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        el.checked = set.has(item.id);
+        el.closest(".item")?.classList.toggle("done", el.checked);
+      }
+    }
+
+    function stateObject() {
+      return {
+        v: 1,
+        tester: testerEl.value || "",
+        notes: notesEl.value || "",
+        done: checkedIds()
+      };
+    }
+
+    function encodeState(obj) {
+      const json = JSON.stringify(obj);
+      const b64 = btoa(unescape(encodeURIComponent(json)));
+      return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    }
+
+    function decodeState(raw) {
+      if (!raw) return null;
+      try {
+        let b64 = raw.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const json = decodeURIComponent(escape(atob(b64)));
+        return JSON.parse(json);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function persist() {
+      const state = stateObject();
+      try {
+        localStorage.setItem("uptown-customer-qa-v1", JSON.stringify(state));
+      } catch (e) {}
+      const hash = encodeState(state);
+      history.replaceState(null, "", "#" + hash);
+    }
+
+    function load() {
+      const fromHash = decodeState((location.hash || "").replace(/^#/, ""));
+      let state = fromHash;
+      if (!state) {
+        try {
+          state = JSON.parse(localStorage.getItem("uptown-customer-qa-v1") || "null");
+        } catch (e) {
+          state = null;
+        }
+      }
+      if (!state) return;
+      testerEl.value = state.tester || "";
+      notesEl.value = state.notes || "";
+      applyChecked(state.done || []);
+    }
+
+    function updateStats() {
+      const total = allItems().length;
+      const done = checkedIds().length;
+      statsEl.innerHTML = `<strong>${done}</strong> of <strong>${total}</strong> done`;
+    }
+
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    async function copyShareLink() {
+      persist();
+      const url = location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        toast("Link copied — send it back");
+      } catch (e) {
+        prompt("Copy this link:", url);
+      }
+    }
+
+    document.getElementById("copyLink").addEventListener("click", copyShareLink);
+    document.getElementById("clearAll").addEventListener("click", () => {
+      if (!confirm("Clear all checks and notes on this checklist?")) return;
+      testerEl.value = "";
+      notesEl.value = "";
+      applyChecked([]);
+      try { localStorage.removeItem("uptown-customer-qa-v1"); } catch (e) {}
+      history.replaceState(null, "", location.pathname + location.search);
+      updateStats();
+      toast("Cleared");
+    });
+
+    testerEl.addEventListener("input", persist);
+    notesEl.addEventListener("input", persist);
+
+    render();
+    load();
+    updateStats();
+    persist();
+  </script>
+</body>
+</html>
